@@ -1,0 +1,40 @@
+ def __init__(self):
+        # Simple Q&A pairs (you can add more!)
+        self.faq = {
+            "what is your name?": "I’m RossAI, the chatbot that loves corny jokes.",
+            "how are you?": "I’m doing great—just crunching numbers and jokes!",
+            "what is the capital of France?": "Paris, of course.",
+            "who wrote 1984?": "George Orwell, a true visionary.",
+            "what is 2+2?": "It’s 4, but let’s keep the math short!",
+        }
+
+        # Corny joke pool
+        self.jokes = [
+            "Why did the scarecrow win an award? Because he was outstanding in his field!",
+            "I told my wife she was drawing her eyebrows too high… she looked surprised.",
+            "Why don't skeletons fight each other? They don't have the guts.",
+            "What do you call a fake noodle? An impasta!",
+            "I would avoid the sushi if I was you… it’s a little fishy.",
+        ]
+
+    def _pick_joke(self) -> str:
+        return random.choice(self.jokes)
+
+    def answer(self, question: str) -> str:
+        """Return a short answer + a corny joke."""
+        # Normalise question for lookup
+        key = question.strip().lower()
+        answer = self.faq.get(key, "Sorry, I don’t know the answer to that.")
+        # Append a joke
+        return f"{answer}\n\nRossAI: {self._pick_joke()}"
+
+# Demo
+if __name__ == "__main__":
+    bot = RossAI()
+    print("Welcome to RossAI! (Type 'exit' to quit)")
+    while True:
+        q = input("\nYou: ")
+        if q.lower() in {"exit", "quit", "bye"}:
+            print("RossAI: Catch you later! (I’ll be here with jokes.)")
+            break
+        print(bot.answer(q))
